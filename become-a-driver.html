@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Driver - Soma Ko</title>
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script type="module" src="firebase-config.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html"><h2>Soma Ko</h2></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#apps">Our Apps</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Become a Soma Ko Driver</h1>
+            <p>Drive when you want, earn what you need. Join thousands of drivers on our platform.</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> / Become a Driver
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Hero Section -->
+            <div class="card text-center">
+                <h2>Start Earning Today</h2>
+                <p>Join the Soma Ko driver network and enjoy flexible hours, competitive rates, and full support.</p>
+                
+                <div class="stats-grid mt-4">
+                    <div class="stat-item">
+                        <h3>$25+</h3>
+                        <p>Average per Hour</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>10K+</h3>
+                        <p>Active Drivers</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>24/7</h3>
+                        <p>Earning Opportunity</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>Weekly</h3>
+                        <p>Instant Payouts</p>
+                    </div>
+                </div>
+
+                <a href="#apply" class="btn mt-3" style="font-size: 1.1rem; padding: 1rem 2rem;">
+                    <i class="fas fa-car"></i> Apply to Drive Now
+                </a>
+            </div>
+
+            <!-- Benefits Section -->
+            <div class="content-section">
+                <h2>Why Drive with Soma Ko?</h2>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Flexible Schedule</h4>
+                            <p>Drive whenever you want, 24/7. Set your own hours and work around your life.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Competitive Earnings</h4>
+                            <p>Earn $20-35+ per hour with tips, bonuses, and surge pricing during peak times.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Easy-to-Use App</h4>
+                            <p>Our driver app makes it simple to accept rides, navigate, and track your earnings.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Weekly Payouts</h4>
+                            <p>Get paid weekly with free direct deposit. Instant cash-out available 24/7.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Insurance Coverage</h4>
+                            <p>You're covered with liability insurance while driving for Soma Ko.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>24/7 Support</h4>
+                            <p>Get help whenever you need it with our dedicated driver support team.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Types -->
+            <div class="content-section">
+                <h2>Choose Your Service Type</h2>
+                <div class="card-grid">
+                    <div class="card">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Ride Driver</h4>
+                                <p>Transport passengers safely to their destinations. Great for meeting people and flexible hours.</p>
+                                <ul style="text-align: left; margin: 1rem 0;">
+                                    <li>4-door vehicle required</li>
+                                    <li>Background check needed</li>
+                                    <li>Vehicle inspection required</li>
+                                    <li>Earn: $20-30/hour</li>
+                                </ul>
+                                <a href="#apply" class="btn btn-outline">Apply for Rides</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Food Delivery</h4>
+                                <p>Deliver delicious meals from restaurants to hungry customers. Quick trips, good tips!</p>
+                                <ul style="text-align: left; margin: 1rem 0;">
+                                    <li>Any vehicle type (car, bike, scooter)</li>
+                                    <li>Insulated delivery bag provided</li>
+                                    <li>Flexible schedule</li>
+                                    <li>Earn: $18-25/hour + tips</li>
+                                </ul>
+                                <a href="#apply" class="btn btn-outline">Apply for Food Delivery</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-shipping-fast"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Express Delivery</h4>
+                                <p>Handle package and document deliveries. Perfect for those who prefer minimal customer interaction.</p>
+                                <ul style="text-align: left; margin: 1rem 0;">
+                                    <li>Car or motorcycle required</li>
+                                    <li>Handle packages up to 50lbs</li>
+                                    <li>GPS navigation skills</li>
+                                    <li>Earn: $22-28/hour</li>
+                                </ul>
+                                <a href="#apply" class="btn btn-outline">Apply for Express</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Requirements -->
+            <div class="content-section">
+                <h2>Driver Requirements</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;" class="requirements-grid">
+                    <div>
+                        <h3>Basic Requirements</h3>
+                        <ul class="mb-3">
+                            <li>At least 21 years old</li>
+                            <li>Valid driver's license (2+ years)</li>
+                            <li>Clean driving record</li>
+                            <li>Pass background check</li>
+                            <li>Own or have access to a vehicle</li>
+                            <li>Valid auto insurance</li>
+                            <li>Smartphone (iOS 12+ or Android 8+)</li>
+                        </ul>
+
+                        <h3>Vehicle Requirements</h3>
+                        <ul>
+                            <li>2010 or newer model year</li>
+                            <li>4-door vehicle (for ride services)</li>
+                            <li>Pass vehicle inspection</li>
+                            <li>Valid registration</li>
+                            <li>Good mechanical condition</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3>Documents Needed</h3>
+                        <ul class="mb-3">
+                            <li>Driver's license</li>
+                            <li>Vehicle registration</li>
+                            <li>Insurance card</li>
+                            <li>Bank account information</li>
+                            <li>Profile photo</li>
+                        </ul>
+
+                        <h3>Background Check</h3>
+                        <ul>
+                            <li>Criminal history review</li>
+                            <li>Driving record check</li>
+                            <li>Identity verification</li>
+                            <li>Professional references</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Earnings Calculator -->
+            <div class="card">
+                <h2>Earnings Calculator</h2>
+                <p>Estimate your potential weekly earnings based on your availability:</p>
+                
+                <div style="max-width: 500px; margin: 2rem auto;">
+                    <div class="form-group">
+                        <label for="hours-per-day">Hours per day:</label>
+                        <input type="range" id="hours-per-day" min="2" max="12" value="6" oninput="calculateEarnings()">
+                        <span id="hours-display">6 hours</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="days-per-week">Days per week:</label>
+                        <input type="range" id="days-per-week" min="1" max="7" value="5" oninput="calculateEarnings()">
+                        <span id="days-display">5 days</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="service-type">Service type:</label>
+                        <select id="service-type" onchange="calculateEarnings()">
+                            <option value="25">Ride Service ($25/hour)</option>
+                            <option value="22">Food Delivery ($22/hour)</option>
+                            <option value="25">Express Delivery ($25/hour)</option>
+                        </select>
+                    </div>
+                    
+                    <div style="background: #f0f9ff; padding: 1.5rem; border-radius: 8px; text-align: center;">
+                        <h3>Estimated Weekly Earnings</h3>
+                        <div style="font-size: 2rem; font-weight: bold; color: #2563eb;" id="weekly-earnings">$750</div>
+                        <p style="margin: 0;">Before expenses and taxes</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How to Apply -->
+            <div class="content-section" id="apply">
+                <h2>How to Apply</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                    <div style="text-align: center;">
+                        <div style="width: 60px; height: 60px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: #2563eb; font-size: 1.5rem; font-weight: bold;">1</div>
+                        <h4>Submit Application</h4>
+                        <p>Complete our online application with your personal information and upload required documents.</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 60px; height: 60px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: #2563eb; font-size: 1.5rem; font-weight: bold;">2</div>
+                        <h4>Background Check</h4>
+                        <p>We'll run a background check and verify your documents. This usually takes 3-7 business days.</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 60px; height: 60px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: #2563eb; font-size: 1.5rem; font-weight: bold;">3</div>
+                        <h4>Vehicle Inspection</h4>
+                        <p>Schedule a vehicle inspection at one of our partner locations or through our mobile inspection service.</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 60px; height: 60px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: #2563eb; font-size: 1.5rem; font-weight: bold;">4</div>
+                        <h4>Get Activated</h4>
+                        <p>Once approved, download the driver app, complete orientation, and start earning immediately!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Driver Application Form -->
+            <div class="card">
+                <h2>Driver Application</h2>
+                <p>Ready to start driving? Fill out the application below:</p>
+                
+                <form id="driver-application" onsubmit="submitDriverApplication(event)">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;" class="form-grid">
+                        <div class="form-group">
+                            <label for="first-name">First Name *</label>
+                            <input type="text" id="first-name" name="first-name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="last-name">Last Name *</label>
+                            <input type="text" id="last-name" name="last-name" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">City *</label>
+                        <input type="text" id="city" name="city" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="service-preference">Preferred Service Type *</label>
+                        <select id="service-preference" name="service-preference" required>
+                            <option value="">Select service type</option>
+                            <option value="ride">Ride Service</option>
+                            <option value="food">Food Delivery</option>
+                            <option value="express">Express Delivery</option>
+                            <option value="all">All Services</option>
+                        </select>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="vehicle-year">Vehicle Year *</label>
+                            <input type="number" id="vehicle-year" name="vehicle-year" min="2010" max="2025" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="vehicle-make">Vehicle Make *</label>
+                            <input type="text" id="vehicle-make" name="vehicle-make" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vehicle-model">Vehicle Model *</label>
+                        <input type="text" id="vehicle-model" name="vehicle-model" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="driving-experience">Years of Driving Experience *</label>
+                        <select id="driving-experience" name="driving-experience" required>
+                            <option value="">Select experience</option>
+                            <option value="2-5">2-5 years</option>
+                            <option value="5-10">5-10 years</option>
+                            <option value="10+">10+ years</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="background-consent" name="background-consent" required>
+                            I consent to a background check and verify that all information provided is accurate *
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="terms-agreement" name="terms-agreement" required>
+                            I agree to the <a href="terms-of-service.html" target="_blank">Terms of Service</a> and <a href="privacy-policy.html" target="_blank">Privacy Policy</a> *
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i> Submit Application
+                    </button>
+                </form>
+            </div>
+
+            <!-- Driver Testimonials -->
+            <div class="content-section">
+                <h2>What Our Drivers Say</h2>
+                <div class="card-grid">
+                    <div class="card">
+                        <p>"Best decision I made! Flexible hours let me work around my classes, and I'm earning great money."</p>
+                        <p><strong>- Alex Johnson, College Student & Part-time Driver</strong></p>
+                        <p class="text-primary">★★★★★ 5 months driving</p>
+                    </div>
+
+                    <div class="card">
+                        <p>"The support team is amazing. Had an issue with a payment and they resolved it within hours."</p>
+                        <p><strong>- Maria Santos, Full-time Driver</strong></p>
+                        <p class="text-primary">★★★★★ 2 years driving</p>
+                    </div>
+
+                    <div class="card">
+                        <p>"Love the instant cash-out feature. Makes it easy to manage my finances day by day."</p>
+                        <p><strong>- David Kim, Weekend Driver</strong></p>
+                        <p class="text-primary">★★★★★ 8 months driving</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="content-section">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How much can I earn as a driver?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Earnings vary by location, time, and service type. Most drivers earn $20-35 per hour including tips and bonuses. Peak hours and surge pricing can increase earnings significantly.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How long does the application process take?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The background check typically takes 3-7 business days. Vehicle inspection can be scheduled within 24-48 hours. You can start driving as soon as you're approved and activated.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can I drive for multiple services?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! You can drive for rides, deliver food, and handle express deliveries. Switch between services in the app based on demand and your preferences.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What insurance is provided?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Soma Ko provides liability coverage while you're actively driving for the platform. You'll need to maintain your personal auto insurance as well.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Soma Ko</h3>
+                    <p>Your all-in-one service platform for modern living.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Our Apps</h4>
+                    <ul>
+                        <li><a href="index.html#apps">Food Connect</a></li>
+                        <li><a href="index.html#apps">Soma Ko Ride</a></li>
+                        <li><a href="index.html#apps">Express Delivery</a></li>
+                        <li><a href="index.html#apps">Pharmacy</a></li>
+                        <li><a href="index.html#apps">Shop</a></li>
+                        <li><a href="index.html#apps">Rent</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="help-center.html">Help Center</a></li>
+                        <li><a href="contact-us.html">Contact Us</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Business</h4>
+                    <ul>
+                        <li><a href="partner-with-us.html">Partner with Us</a></li>
+                        <li><a href="become-a-driver.html">Become a Driver</a></li>
+                        <li><a href="restaurant-registration.html">Restaurant Registration</a></li>
+                        <li><a href="advertise.html">Advertise</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Soma Ko. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Toggle Function
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('.faq-icon');
+            
+            answer.classList.toggle('active');
+            icon.classList.toggle('rotated');
+        }
+
+        // Earnings Calculator
+        function calculateEarnings() {
+            const hoursPerDay = document.getElementById('hours-per-day').value;
+            const daysPerWeek = document.getElementById('days-per-week').value;
+            const hourlyRate = document.getElementById('service-type').value;
+            
+            const weeklyEarnings = hoursPerDay * daysPerWeek * hourlyRate;
+            
+            document.getElementById('hours-display').textContent = `${hoursPerDay} hours`;
+            document.getElementById('days-display').textContent = `${daysPerWeek} days`;
+            document.getElementById('weekly-earnings').textContent = `$${weeklyEarnings}`;
+        }
+
+        // Driver Application Submission
+        async function submitDriverApplication(event) {
+            event.preventDefault();
+            
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const form = event.target;
+            
+            // Show loading state
+            window.showLoadingState(submitBtn);
+            
+            try {
+                // Convert form data to object
+                const formData = new FormData(form);
+                const applicationData = window.formDataToObject(formData);
+                
+                // Add additional metadata
+                applicationData.applicationType = 'driver';
+                applicationData.userAgent = navigator.userAgent;
+                applicationData.ipAddress = 'client-side'; // Will be populated server-side
+                
+                // Submit to Firebase
+                const result = await window.submitDriverApplication(applicationData);
+                
+                if (result.success) {
+                    alert('Application submitted successfully! You\'ll receive a confirmation email with next steps within 24 hours. Application ID: ' + result.id);
+                    form.reset();
+                } else {
+                    alert('Error: ' + result.message);
+                }
+            } catch (error) {
+                console.error('Submission error:', error);
+                alert('An unexpected error occurred. Please try again later.');
+            } finally {
+                // Reset loading state
+                window.resetLoadingState(submitBtn);
+            }
+        }
+
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Make form responsive on mobile
+        window.addEventListener('resize', () => {
+            const formGrid = document.querySelector('.form-grid');
+            const requirementsGrid = document.querySelector('.requirements-grid');
+            
+            if (window.innerWidth <= 768) {
+                if (formGrid) formGrid.style.gridTemplateColumns = '1fr';
+                if (requirementsGrid) requirementsGrid.style.gridTemplateColumns = '1fr';
+            } else {
+                if (formGrid) formGrid.style.gridTemplateColumns = '1fr 1fr';
+                if (requirementsGrid) requirementsGrid.style.gridTemplateColumns = '1fr 1fr';
+            }
+        });
+
+        // Initial responsive check
+        window.dispatchEvent(new Event('resize'));
+
+        // Initialize calculator
+        calculateEarnings();
+    </script>
+</body>
+</html>

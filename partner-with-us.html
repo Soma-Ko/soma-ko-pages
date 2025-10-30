@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner with Us - Soma Ko</title>
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script type="module" src="firebase-config.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html"><h2>Soma Ko</h2></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#apps">Our Apps</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Partner with Soma Ko</h1>
+            <p>Join our ecosystem and grow your business with our multi-platform network</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> / Partner with Us
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Partnership Overview -->
+            <div class="card text-center">
+                <h2>Why Partner with Soma Ko?</h2>
+                <p>Join thousands of successful businesses that have scaled their operations through our comprehensive platform ecosystem.</p>
+                
+                <div class="stats-grid mt-4">
+                    <div class="stat-item">
+                        <h3>1M+</h3>
+                        <p>Active Customers</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>50K+</h3>
+                        <p>Business Partners</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>100+</h3>
+                        <p>Cities Covered</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>24/7</h3>
+                        <p>Support Available</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Partnership Types -->
+            <div class="content-section">
+                <h2>Partnership Opportunities</h2>
+                <div class="card-grid">
+                    <div class="card">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Restaurant Partner</h4>
+                                <p>Expand your reach with our Food Connect platform. Increase orders, manage deliveries, and grow your restaurant business.</p>
+                                <ul style="text-align: left; margin: 1rem 0;">
+                                    <li>Order management system</li>
+                                    <li>Real-time analytics</li>
+                                    <li>Marketing support</li>
+                                    <li>Commission: 15-25%</li>
+                                </ul>
+                                <a href="restaurant-registration.html" class="btn">Join as Restaurant</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-car"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Fleet Partner</h4>
+                                <p>Partner with us as a fleet owner. Provide vehicles for our ride and delivery services with guaranteed utilization.</p>
+                                <ul style="text-align: left; margin: 1rem 0;">
+                                    <li>Fleet management tools</li>
+                                    <li>Driver recruitment</li>
+                                    <li>Maintenance support</li>
+                                    <li>Revenue sharing: 60-70%</li>
+                                </ul>
+                                <a href="#" class="btn" onclick="openApplicationForm('fleet')">Become Fleet Partner</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-pills"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Pharmacy Partner</h4>
+                                <p>Connect your pharmacy to our health platform. Serve more customers with prescription deliveries and consultations.</p>
+                                <ul style="text-align: left; margin: 1rem 0;">
+                                    <li>Digital prescription system</li>
+                                    <li>Inventory management</li>
+                                    <li>Telemedicine integration</li>
+                                    <li>Commission: 10-15%</li>
+                                </ul>
+                                <a href="#" class="btn" onclick="openApplicationForm('pharmacy')">Join as Pharmacy</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-store"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Retail Partner</h4>
+                                <p>Expand your retail business online. Sell products through our Shop platform and reach new customers.</p>
+                                <ul style="text-align: left; margin: 1rem 0;">
+                                    <li>Product catalog management</li>
+                                    <li>Order fulfillment support</li>
+                                    <li>Marketing tools</li>
+                                    <li>Commission: 5-12%</li>
+                                </ul>
+                                <a href="#" class="btn" onclick="openApplicationForm('retail')">Become Seller</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Property Partner</h4>
+                                <p>List your properties on our rental platform. Connect with verified tenants and manage rentals efficiently.</p>
+                                <ul style="text-align: left; margin: 1rem 0;">
+                                    <li>Property listing tools</li>
+                                    <li>Tenant verification</li>
+                                    <li>Rent collection</li>
+                                    <li>Service fee: 2% annually</li>
+                                </ul>
+                                <a href="#" class="btn" onclick="openApplicationForm('property')">List Properties</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Enterprise Partner</h4>
+                                <p>Custom enterprise solutions for large businesses. API integration, white-label services, and dedicated support.</p>
+                                <ul style="text-align: left; margin: 1rem 0;">
+                                    <li>Custom API solutions</li>
+                                    <li>White-label options</li>
+                                    <li>Dedicated account manager</li>
+                                    <li>Custom pricing</li>
+                                </ul>
+                                <a href="#" class="btn" onclick="openApplicationForm('enterprise')">Contact Sales</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Benefits Section -->
+            <div class="content-section">
+                <h2>Partner Benefits</h2>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Increased Revenue</h4>
+                            <p>Access new customer segments and increase your revenue streams through our multi-platform ecosystem.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Customer Base</h4>
+                            <p>Tap into our million-plus active user base across multiple service categories.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Business Tools</h4>
+                            <p>Access comprehensive business management tools, analytics, and insights to optimize your operations.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Marketing Support</h4>
+                            <p>Benefit from our marketing campaigns, promotional opportunities, and customer acquisition efforts.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>24/7 Support</h4>
+                            <p>Get dedicated partner support to help you succeed and resolve any issues quickly.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Training & Resources</h4>
+                            <p>Access training materials, best practices, and resources to maximize your platform success.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success Stories -->
+            <div class="content-section">
+                <h2>Partner Success Stories</h2>
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Delicious Bites Restaurant</h3>
+                        <p class="text-primary">"300% increase in orders"</p>
+                        <p>"Since joining Soma Ko's Food Connect platform, our daily orders have tripled. The management tools and customer reach have transformed our business."</p>
+                        <p><strong>- Maria Rodriguez, Owner</strong></p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Urban Fleet Solutions</h3>
+                        <p class="text-primary">"50 vehicles fully utilized"</p>
+                        <p>"Our partnership with Soma Ko has given us consistent 95%+ vehicle utilization. The fleet management tools are excellent."</p>
+                        <p><strong>- David Chen, Fleet Manager</strong></p>
+                    </div>
+
+                    <div class="card">
+                        <h3>HealthCare Pharmacy</h3>
+                        <p class="text-primary">"40% revenue growth"</p>
+                        <p>"The prescription delivery service has opened up a whole new customer segment for us. Revenue has grown significantly."</p>
+                        <p><strong>- Dr. Sarah Wilson, Pharmacist</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Partnership Process -->
+            <div class="content-section">
+                <h2>How to Become a Partner</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                    <div style="text-align: center;">
+                        <div style="width: 60px; height: 60px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: #2563eb; font-size: 1.5rem; font-weight: bold;">1</div>
+                        <h4>Apply Online</h4>
+                        <p>Submit your application through our online form with business details and documentation.</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 60px; height: 60px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: #2563eb; font-size: 1.5rem; font-weight: bold;">2</div>
+                        <h4>Verification</h4>
+                        <p>Our team reviews your application, verifies documents, and may schedule a call or visit.</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 60px; height: 60px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: #2563eb; font-size: 1.5rem; font-weight: bold;">3</div>
+                        <h4>Onboarding</h4>
+                        <p>Complete the setup process, receive training, and configure your account and services.</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 60px; height: 60px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: #2563eb; font-size: 1.5rem; font-weight: bold;">4</div>
+                        <h4>Go Live</h4>
+                        <p>Launch your services on our platform and start reaching new customers immediately.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact CTA -->
+            <div class="card text-center">
+                <h2>Ready to Partner with Us?</h2>
+                <p>Join the Soma Ko ecosystem and take your business to the next level.</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
+                    <a href="#" class="btn" onclick="openApplicationForm('general')">
+                        <i class="fas fa-handshake"></i> Start Partnership Application
+                    </a>
+                    <a href="contact-us.html" class="btn btn-secondary">
+                        <i class="fas fa-phone"></i> Schedule a Call
+                    </a>
+                    <a href="#" class="btn btn-outline" onclick="downloadPartnerKit()">
+                        <i class="fas fa-download"></i> Download Partner Kit
+                    </a>
+                </div>
+            </div>
+
+            <!-- Partnership Application Form -->
+            <div class="card" id="apply">
+                <h2>Apply for Partnership</h2>
+                <p>Fill out the form below to start your partnership journey with Soma Ko:</p>
+                
+                <form id="partnership-form" onsubmit="submitPartnershipApplication(event)">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;" class="form-grid">
+                        <div class="form-group">
+                            <label for="company-name">Company Name *</label>
+                            <input type="text" id="company-name" name="companyName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="industry">Industry *</label>
+                            <select id="industry" name="industry" required>
+                                <option value="">Select industry</option>
+                                <option value="food-beverage">Food & Beverage</option>
+                                <option value="transportation">Transportation</option>
+                                <option value="retail">Retail</option>
+                                <option value="healthcare">Healthcare</option>
+                                <option value="real-estate">Real Estate</option>
+                                <option value="logistics">Logistics</option>
+                                <option value="technology">Technology</option>
+                                <option value="finance">Finance</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="contact-name">Contact Person *</label>
+                            <input type="text" id="contact-name" name="contactName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="position">Position/Title *</label>
+                            <input type="text" id="position" name="position" required>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="company-website">Company Website</label>
+                        <input type="url" id="company-website" name="companyWebsite" placeholder="https://">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="partnership-type">Partnership Type *</label>
+                        <select id="partnership-type" name="partnershipType" required>
+                            <option value="">Select partnership type</option>
+                            <option value="fleet-partner">Fleet Management Partner</option>
+                            <option value="pharmacy-partner">Pharmacy Chain Partner</option>
+                            <option value="retail-partner">Retail Network Partner</option>
+                            <option value="property-partner">Property Management Partner</option>
+                            <option value="enterprise-partner">Enterprise Solutions Partner</option>
+                            <option value="technology-partner">Technology Integration Partner</option>
+                            <option value="financial-partner">Financial Services Partner</option>
+                            <option value="marketing-partner">Marketing & Advertising Partner</option>
+                            <option value="other">Other Partnership</option>
+                        </select>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="company-size">Company Size *</label>
+                            <select id="company-size" name="companySize" required>
+                                <option value="">Select company size</option>
+                                <option value="startup">Startup (1-10 employees)</option>
+                                <option value="small">Small (11-50 employees)</option>
+                                <option value="medium">Medium (51-200 employees)</option>
+                                <option value="large">Large (201-1000 employees)</option>
+                                <option value="enterprise">Enterprise (1000+ employees)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="annual-revenue">Annual Revenue Range</label>
+                            <select id="annual-revenue" name="annualRevenue">
+                                <option value="">Select revenue range</option>
+                                <option value="under-1m">Under $1M</option>
+                                <option value="1m-5m">$1M - $5M</option>
+                                <option value="5m-25m">$5M - $25M</option>
+                                <option value="25m-100m">$25M - $100M</option>
+                                <option value="over-100m">Over $100M</option>
+                                <option value="prefer-not-to-say">Prefer not to say</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="services-interested">Services You're Interested In (Select all that apply) *</label>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem;">
+                            <label><input type="checkbox" name="servicesInterested[]" value="food-connect"> Food Connect Platform</label>
+                            <label><input type="checkbox" name="servicesInterested[]" value="ride-service"> Ride Service</label>
+                            <label><input type="checkbox" name="servicesInterested[]" value="express-delivery"> Express Delivery</label>
+                            <label><input type="checkbox" name="servicesInterested[]" value="pharmacy"> Pharmacy Network</label>
+                            <label><input type="checkbox" name="servicesInterested[]" value="shop-platform"> Shop Platform</label>
+                            <label><input type="checkbox" name="servicesInterested[]" value="rental-platform"> Rental Platform</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="business-locations">Business Locations/Coverage Area *</label>
+                        <textarea id="business-locations" name="businessLocations" placeholder="List cities, regions, or countries where your business operates..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="partnership-goals">Partnership Goals & Objectives *</label>
+                        <textarea id="partnership-goals" name="partnershipGoals" placeholder="Describe what you hope to achieve through this partnership..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="value-proposition">What Value Can You Bring to Soma Ko? *</label>
+                        <textarea id="value-proposition" name="valueProposition" placeholder="Describe your unique value proposition, expertise, resources, or capabilities..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="current-partnerships">Current Strategic Partnerships</label>
+                        <textarea id="current-partnerships" name="currentPartnerships" placeholder="List any existing partnerships or collaborations (optional)..."></textarea>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="investment-capacity">Investment Capacity</label>
+                            <select id="investment-capacity" name="investmentCapacity">
+                                <option value="">Select investment capacity</option>
+                                <option value="no-investment">No financial investment</option>
+                                <option value="under-50k">Under $50K</option>
+                                <option value="50k-250k">$50K - $250K</option>
+                                <option value="250k-1m">$250K - $1M</option>
+                                <option value="over-1m">Over $1M</option>
+                                <option value="negotiable">Open to discussion</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="timeline">Preferred Timeline *</label>
+                            <select id="timeline" name="timeline" required>
+                                <option value="">Select timeline</option>
+                                <option value="immediate">Immediate (Within 1 month)</option>
+                                <option value="short-term">Short-term (1-3 months)</option>
+                                <option value="medium-term">Medium-term (3-6 months)</option>
+                                <option value="long-term">Long-term (6+ months)</option>
+                                <option value="flexible">Flexible</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="additional-info">Additional Information</label>
+                        <textarea id="additional-info" name="additionalInfo" placeholder="Any additional information you'd like to share about your company, proposal, or specific requirements..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preferred-contact">Preferred Contact Method *</label>
+                        <select id="preferred-contact" name="preferredContact" required>
+                            <option value="">Select contact method</option>
+                            <option value="email">Email</option>
+                            <option value="phone">Phone Call</option>
+                            <option value="video">Video Conference</option>
+                            <option value="in-person">In-Person Meeting</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" name="agreeTerms" required>
+                            I agree to the <a href="terms-of-service.html" target="_blank">Terms of Service</a> and <a href="privacy-policy.html" target="_blank">Privacy Policy</a> *
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" name="agreeContact">
+                            I agree to be contacted by Soma Ko regarding this partnership application and future business opportunities
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i> Submit Partnership Application
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Soma Ko</h3>
+                    <p>Your all-in-one service platform for modern living.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Our Apps</h4>
+                    <ul>
+                        <li><a href="index.html#apps">Food Connect</a></li>
+                        <li><a href="index.html#apps">Soma Ko Ride</a></li>
+                        <li><a href="index.html#apps">Express Delivery</a></li>
+                        <li><a href="index.html#apps">Pharmacy</a></li>
+                        <li><a href="index.html#apps">Shop</a></li>
+                        <li><a href="index.html#apps">Rent</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="help-center.html">Help Center</a></li>
+                        <li><a href="contact-us.html">Contact Us</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Business</h4>
+                    <ul>
+                        <li><a href="partner-with-us.html">Partner with Us</a></li>
+                        <li><a href="become-a-driver.html">Become a Driver</a></li>
+                        <li><a href="restaurant-registration.html">Restaurant Registration</a></li>
+                        <li><a href="advertise.html">Advertise</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Soma Ko. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Partnership Application Submission
+        async function submitPartnershipApplication(event) {
+            event.preventDefault();
+            
+            // Validate that at least one service is selected
+            const services = document.querySelectorAll('input[name="servicesInterested[]"]:checked');
+            if (services.length === 0) {
+                alert('Please select at least one service you\'re interested in partnering with.');
+                return;
+            }
+            
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const form = event.target;
+            
+            // Show loading state
+            window.showLoadingState(submitBtn);
+            
+            try {
+                // Convert form data to object
+                const formData = new FormData(form);
+                const partnershipData = window.formDataToObject(formData);
+                
+                // Add additional metadata
+                partnershipData.applicationType = 'partnership';
+                partnershipData.userAgent = navigator.userAgent;
+                partnershipData.submissionSource = 'website';
+                partnershipData.selectedServicesCount = services.length;
+                
+                // Submit to Firebase
+                const result = await window.submitPartnerApplication(partnershipData);
+                
+                if (result.success) {
+                    alert('Partnership application submitted successfully! Our partnership team will review your application and contact you within 48-72 hours. Application ID: ' + result.id);
+                    form.reset();
+                } else {
+                    alert('Error: ' + result.message);
+                }
+            } catch (error) {
+                console.error('Submission error:', error);
+                alert('An unexpected error occurred. Please try again later.');
+            } finally {
+                // Reset loading state
+                window.resetLoadingState(submitBtn);
+            }
+        }
+
+        // Application Form Functions
+        function openApplicationForm(type) {
+            // Scroll to the application form
+            document.getElementById('apply').scrollIntoView({ behavior: 'smooth' });
+            
+            // Set the partnership type based on the button clicked
+            const partnershipTypeSelect = document.getElementById('partnership-type');
+            const typeMapping = {
+                'fleet': 'fleet-partner',
+                'pharmacy': 'pharmacy-partner',
+                'retail': 'retail-partner',
+                'property': 'property-partner',
+                'enterprise': 'enterprise-partner',
+                'general': 'other'
+            };
+            
+            if (typeMapping[type]) {
+                partnershipTypeSelect.value = typeMapping[type];
+            }
+        }
+
+        function downloadPartnerKit() {
+            alert('Partner Kit download will begin. This contains all partnership information, requirements, and benefits.');
+        }
+
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Make form responsive on mobile
+        window.addEventListener('resize', () => {
+            const formGrid = document.querySelector('.form-grid');
+            
+            if (window.innerWidth <= 768) {
+                if (formGrid) formGrid.style.gridTemplateColumns = '1fr';
+            } else {
+                if (formGrid) formGrid.style.gridTemplateColumns = '1fr 1fr';
+            }
+        });
+
+        // Initial responsive check
+        window.dispatchEvent(new Event('resize'));
+    </script>
+</body>
+</html>

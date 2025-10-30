@@ -1,0 +1,71 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions
+    function isValidEmail(email) {
+      return email is string && email.matches('.*@.*\\..*');
+    }
+    
+    function isCreateOnly() {
+      return resource == null && request.resource != null;
+    }
+    
+    function hasRequiredFields() {
+      return request.resource.data.keys().hasAll(['submittedAt', 'status']);
+    }
+    
+    function isValidSubmission() {
+      return isCreateOnly() &&
+             hasRequiredFields() &&
+             request.resource.data.submittedAt == request.time &&
+             request.resource.data.status == 'pending' &&
+             request.resource.data.size() < 100000; // 100KB limit
+    }
+
+    // Application Collections - Allow create only
+    match /driver-applications/{documentId} {
+      allow create: if isValidSubmission();
+      allow read, update, delete: if false;
+    }
+
+    match /restaurant-applications/{documentId} {
+      allow create: if isValidSubmission();
+      allow read, update, delete: if false;
+    }
+
+    match /contact-submissions/{documentId} {
+      allow create: if isValidSubmission();
+      allow read, update, delete: if false;
+    }
+
+    match /advertising-inquiries/{documentId} {
+      allow create: if isValidSubmission();
+      allow read, update, delete: if false;
+    }
+
+    match /partner-applications/{documentId} {
+      allow create: if isValidSubmission();
+      allow read, update, delete: if false;
+    }
+
+    // Test collections (for development)
+    match /test-submissions/{documentId} {
+      allow create: if isCreateOnly() &&
+                      request.resource.data.isTestSubmission == true;
+      allow read, update, delete: if false;
+    }
+
+    match /connection-tests/{documentId} {
+      allow create: if isCreateOnly() &&
+                      request.resource.data.test == 'connection';
+      allow read, update, delete: if false;
+    }
+
+    // Deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Registration - Soma Ko</title>
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script type="module" src="firebase-config.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html"><h2>Soma Ko</h2></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#apps">Our Apps</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Join Food Connect</h1>
+            <p>Grow your restaurant business with our comprehensive food delivery platform</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> / Restaurant Registration
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Hero Section -->
+            <div class="card text-center">
+                <h2>Reach More Customers, Increase Revenue</h2>
+                <p>Join thousands of restaurants already growing their business with Food Connect</p>
+                
+                <div class="stats-grid mt-4">
+                    <div class="stat-item">
+                        <h3>500K+</h3>
+                        <p>Daily Orders</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>5K+</h3>
+                        <p>Restaurant Partners</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>15-25%</h3>
+                        <p>Commission Rate</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>24-48hrs</h3>
+                        <p>Quick Approval</p>
+                    </div>
+                </div>
+
+                <a href="#register" class="btn mt-3" style="font-size: 1.1rem; padding: 1rem 2rem;">
+                    <i class="fas fa-utensils"></i> Register Your Restaurant
+                </a>
+            </div>
+
+            <!-- Benefits Section -->
+            <div class="content-section">
+                <h2>Why Partner with Food Connect?</h2>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Increase Revenue</h4>
+                            <p>Reach new customers and increase your daily orders by up to 300%.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Easy Management</h4>
+                            <p>Manage orders, menu, and analytics through our user-friendly restaurant app.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Reliable Delivery</h4>
+                            <p>Our trained delivery network ensures your food reaches customers hot and fresh.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Marketing Support</h4>
+                            <p>Get featured in promotions, social media campaigns, and targeted advertisements.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-analytics"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Business Insights</h4>
+                            <p>Access detailed analytics to understand customer preferences and optimize your menu.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Dedicated Support</h4>
+                            <p>Get help from our restaurant success team whenever you need it.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="content-section">
+                <h2>Food Connect Features</h2>
+                <div class="card-grid">
+                    <div class="card">
+                        <h3><i class="fas fa-tablet-alt text-primary"></i> Order Management</h3>
+                        <ul>
+                            <li>Real-time order notifications</li>
+                            <li>Order acceptance/rejection controls</li>
+                            <li>Preparation time estimates</li>
+                            <li>Order history and tracking</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3><i class="fas fa-list text-primary"></i> Menu Management</h3>
+                        <ul>
+                            <li>Easy menu creation and editing</li>
+                            <li>Photo upload for dishes</li>
+                            <li>Price and availability controls</li>
+                            <li>Special offers and promotions</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3><i class="fas fa-chart-bar text-primary"></i> Analytics Dashboard</h3>
+                        <ul>
+                            <li>Sales and revenue reports</li>
+                            <li>Customer insights and ratings</li>
+                            <li>Peak hours analysis</li>
+                            <li>Menu performance metrics</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3><i class="fas fa-credit-card text-primary"></i> Payment Processing</h3>
+                        <ul>
+                            <li>Secure payment handling</li>
+                            <li>Weekly automatic payouts</li>
+                            <li>Transaction history</li>
+                            <li>Multiple payment methods</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing Section -->
+            <div class="content-section">
+                <h2>Commission Structure</h2>
+                <div class="card-grid">
+                    <div class="card text-center">
+                        <h3>New Restaurant</h3>
+                        <div style="font-size: 2.5rem; font-weight: bold; color: #22c55e; margin: 1rem 0;">10%</div>
+                        <p><strong>First Month Special Rate</strong></p>
+                        <ul style="text-align: left;">
+                            <li>10% commission for first 30 days</li>
+                            <li>No setup fees</li>
+                            <li>Free marketing promotion</li>
+                            <li>Dedicated onboarding support</li>
+                        </ul>
+                        <a href="#register" class="btn mt-2">Get Started</a>
+                    </div>
+
+                    <div class="card text-center">
+                        <h3>Standard Plan</h3>
+                        <div style="font-size: 2.5rem; font-weight: bold; color: #2563eb; margin: 1rem 0;">15-20%</div>
+                        <p><strong>Most Popular</strong></p>
+                        <ul style="text-align: left;">
+                            <li>15-20% commission based on volume</li>
+                            <li>Full marketing support</li>
+                            <li>Priority customer support</li>
+                            <li>Advanced analytics</li>
+                        </ul>
+                        <a href="#register" class="btn mt-2">Choose Plan</a>
+                    </div>
+
+                    <div class="card text-center">
+                        <h3>Premium Plan</h3>
+                        <div style="font-size: 2.5rem; font-weight: bold; color: #7c3aed; margin: 1rem 0;">12-18%</div>
+                        <p><strong>High Volume Restaurants</strong></p>
+                        <ul style="text-align: left;">
+                            <li>12-18% commission (500+ orders/month)</li>
+                            <li>Premium placement in app</li>
+                            <li>Custom promotions</li>
+                            <li>Account manager</li>
+                        </ul>
+                        <a href="#register" class="btn mt-2">Contact Sales</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Requirements -->
+            <div class="content-section">
+                <h2>Registration Requirements</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;" class="requirements-grid">
+                    <div>
+                        <h3>Business Requirements</h3>
+                        <ul class="mb-3">
+                            <li>Valid business license</li>
+                            <li>Food handler's permit</li>
+                            <li>Health department certification</li>
+                            <li>Fire department approval</li>
+                            <li>Liability insurance</li>
+                            <li>Commercial kitchen space</li>
+                        </ul>
+
+                        <h3>Operational Requirements</h3>
+                        <ul>
+                            <li>Minimum 4 hours daily operation</li>
+                            <li>Ability to fulfill orders within 30-45 minutes</li>
+                            <li>Quality packaging for delivery</li>
+                            <li>Standard food safety practices</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3>Documentation Needed</h3>
+                        <ul class="mb-3">
+                            <li>Business registration certificate</li>
+                            <li>Tax identification number</li>
+                            <li>Bank account information</li>
+                            <li>Menu with prices</li>
+                            <li>Restaurant photos</li>
+                            <li>Contact information</li>
+                        </ul>
+
+                        <h3>Technical Requirements</h3>
+                        <ul>
+                            <li>Smartphone or tablet for order management</li>
+                            <li>Reliable internet connection</li>
+                            <li>Ability to use Food Connect restaurant app</li>
+                            <li>Digital payment capability</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success Stories -->
+            <div class="content-section">
+                <h2>Restaurant Success Stories</h2>
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Mama's Kitchen</h3>
+                        <p class="text-primary">"300% increase in daily orders"</p>
+                        <p>"Since joining Food Connect, we've seen incredible growth. The platform is easy to use and customer support is fantastic. We went from 20 orders per day to over 80!"</p>
+                        <p><strong>- Maria Rodriguez, Owner</strong></p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Urban Eats Bistro</h3>
+                        <p class="text-primary">"$15,000 additional monthly revenue"</p>
+                        <p>"Food Connect helped us reach customers we never could before. The analytics help us understand what sells best, and the marketing support has been incredible."</p>
+                        <p><strong>- Chef James Wilson</strong></p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Spice Route</h3>
+                        <p class="text-primary">"Expanded to 3 new locations"</p>
+                        <p>"The success on Food Connect gave us the confidence and revenue to expand. We now operate in three locations, all performing excellently on the platform."</p>
+                        <p><strong>- Raj Patel, Franchise Owner</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registration Process -->
+            <div class="content-section">
+                <h2>Registration Process</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                    <div style="text-align: center;">
+                        <div style="width: 60px; height: 60px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: #2563eb; font-size: 1.5rem; font-weight: bold;">1</div>
+                        <h4>Submit Application</h4>
+                        <p>Complete the registration form with your restaurant details and upload required documents.</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 60px; height: 60px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: #2563eb; font-size: 1.5rem; font-weight: bold;">2</div>
+                        <h4>Document Review</h4>
+                        <p>Our team reviews your application and verifies all documentation within 24-48 hours.</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 60px; height: 60px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: #2563eb; font-size: 1.5rem; font-weight: bold;">3</div>
+                        <h4>Menu Setup</h4>
+                        <p>Upload your menu, photos, and pricing. Our team helps optimize your listings for maximum appeal.</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 60px; height: 60px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: #2563eb; font-size: 1.5rem; font-weight: bold;">4</div>
+                        <h4>Go Live</h4>
+                        <p>Start receiving orders immediately! Our team provides ongoing support to ensure your success.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registration Form -->
+            <div class="card" id="register">
+                <h2>Restaurant Registration Form</h2>
+                <p>Ready to grow your restaurant business? Fill out the registration form below:</p>
+                
+                <form id="restaurant-registration" onsubmit="submitRestaurantRegistration(event)">
+                    <h3>Restaurant Information</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;" class="form-grid">
+                        <div class="form-group">
+                            <label for="restaurant-name">Restaurant Name *</label>
+                            <input type="text" id="restaurant-name" name="restaurant-name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cuisine-type">Cuisine Type *</label>
+                            <select id="cuisine-type" name="cuisine-type" required>
+                                <option value="">Select cuisine type</option>
+                                <option value="american">American</option>
+                                <option value="italian">Italian</option>
+                                <option value="chinese">Chinese</option>
+                                <option value="indian">Indian</option>
+                                <option value="mexican">Mexican</option>
+                                <option value="thai">Thai</option>
+                                <option value="japanese">Japanese</option>
+                                <option value="mediterranean">Mediterranean</option>
+                                <option value="fast-food">Fast Food</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="restaurant-address">Restaurant Address *</label>
+                        <input type="text" id="restaurant-address" name="restaurant-address" required>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="city">City *</label>
+                            <input type="text" id="city" name="city" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="zip-code">ZIP Code *</label>
+                            <input type="text" id="zip-code" name="zip-code" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="restaurant-phone">Restaurant Phone *</label>
+                        <input type="tel" id="restaurant-phone" name="restaurant-phone" required>
+                    </div>
+
+                    <h3>Contact Information</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="owner-name">Owner/Manager Name *</label>
+                            <input type="text" id="owner-name" name="owner-name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact-email">Contact Email *</label>
+                            <input type="email" id="contact-email" name="contact-email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-phone">Contact Phone *</label>
+                        <input type="tel" id="contact-phone" name="contact-phone" required>
+                    </div>
+
+                    <h3>Business Details</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="business-license">Business License Number *</label>
+                            <input type="text" id="business-license" name="business-license" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="tax-id">Tax ID Number *</label>
+                            <input type="text" id="tax-id" name="tax-id" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="operating-hours">Operating Hours *</label>
+                        <textarea id="operating-hours" name="operating-hours" placeholder="e.g., Monday-Friday: 11:00 AM - 10:00 PM, Saturday-Sunday: 10:00 AM - 11:00 PM" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="average-prep-time">Average Order Preparation Time *</label>
+                        <select id="average-prep-time" name="average-prep-time" required>
+                            <option value="">Select preparation time</option>
+                            <option value="15-25">15-25 minutes</option>
+                            <option value="25-35">25-35 minutes</option>
+                            <option value="35-45">35-45 minutes</option>
+                            <option value="45+">45+ minutes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="estimated-orders">Estimated Daily Order Capacity *</label>
+                        <select id="estimated-orders" name="estimated-orders" required>
+                            <option value="">Select capacity</option>
+                            <option value="10-25">10-25 orders</option>
+                            <option value="25-50">25-50 orders</option>
+                            <option value="50-100">50-100 orders</option>
+                            <option value="100+">100+ orders</option>
+                        </select>
+                    </div>
+
+                    <h3>Additional Information</h3>
+                    <div class="form-group">
+                        <label for="special-requirements">Special Dietary Options (Optional)</label>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;">
+                            <label><input type="checkbox" name="dietary[]" value="vegetarian"> Vegetarian</label>
+                            <label><input type="checkbox" name="dietary[]" value="vegan"> Vegan</label>
+                            <label><input type="checkbox" name="dietary[]" value="gluten-free"> Gluten-Free</label>
+                            <label><input type="checkbox" name="dietary[]" value="halal"> Halal</label>
+                            <label><input type="checkbox" name="dietary[]" value="kosher"> Kosher</label>
+                            <label><input type="checkbox" name="dietary[]" value="organic"> Organic</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="additional-info">Additional Information (Optional)</label>
+                        <textarea id="additional-info" name="additional-info" placeholder="Tell us anything else about your restaurant that might be relevant..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="terms-agreement" name="terms-agreement" required>
+                            I agree to the <a href="terms-of-service.html" target="_blank">Terms of Service</a> and <a href="privacy-policy.html" target="_blank">Privacy Policy</a> *
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="data-accuracy" name="data-accuracy" required>
+                            I certify that all information provided is accurate and I have the authority to register this restaurant *
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i> Submit Registration
+                    </button>
+                </form>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="content-section">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How long does the approval process take?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Most applications are reviewed and approved within 24-48 hours. Complex cases may take up to 5 business days. You'll receive updates via email throughout the process.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What are the commission rates?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Commission rates range from 10% (first month special) to 15-25% based on your order volume and plan. High-volume restaurants can qualify for lower rates.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Do I need special equipment?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You'll need a smartphone or tablet to manage orders through our restaurant app, and a reliable internet connection. We provide training and support for the app.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can I control my operating hours on the platform?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! You have full control over your operating hours, can pause orders anytime, and mark items as unavailable when needed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Soma Ko</h3>
+                    <p>Your all-in-one service platform for modern living.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Our Apps</h4>
+                    <ul>
+                        <li><a href="index.html#apps">Food Connect</a></li>
+                        <li><a href="index.html#apps">Soma Ko Ride</a></li>
+                        <li><a href="index.html#apps">Express Delivery</a></li>
+                        <li><a href="index.html#apps">Pharmacy</a></li>
+                        <li><a href="index.html#apps">Shop</a></li>
+                        <li><a href="index.html#apps">Rent</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="help-center.html">Help Center</a></li>
+                        <li><a href="contact-us.html">Contact Us</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Business</h4>
+                    <ul>
+                        <li><a href="partner-with-us.html">Partner with Us</a></li>
+                        <li><a href="become-a-driver.html">Become a Driver</a></li>
+                        <li><a href="restaurant-registration.html">Restaurant Registration</a></li>
+                        <li><a href="advertise.html">Advertise</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Soma Ko. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Toggle Function
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('.faq-icon');
+            
+            answer.classList.toggle('active');
+            icon.classList.toggle('rotated');
+        }
+
+        // Restaurant Registration Submission
+        async function submitRestaurantRegistration(event) {
+            event.preventDefault();
+            
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const form = event.target;
+            
+            // Show loading state
+            window.showLoadingState(submitBtn);
+            
+            try {
+                // Convert form data to object
+                const formData = new FormData(form);
+                const registrationData = window.formDataToObject(formData);
+                
+                // Add additional metadata
+                registrationData.applicationType = 'restaurant';
+                registrationData.userAgent = navigator.userAgent;
+                registrationData.submissionSource = 'website';
+                
+                // Submit to Firebase
+                const result = await window.submitRestaurantApplication(registrationData);
+                
+                if (result.success) {
+                    alert('Registration submitted successfully! Our team will review your application and contact you within 24-48 hours with next steps. Application ID: ' + result.id);
+                    form.reset();
+                } else {
+                    alert('Error: ' + result.message);
+                }
+            } catch (error) {
+                console.error('Submission error:', error);
+                alert('An unexpected error occurred. Please try again later.');
+            } finally {
+                // Reset loading state
+                window.resetLoadingState(submitBtn);
+            }
+        }
+
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Make form responsive on mobile
+        window.addEventListener('resize', () => {
+            const formGrid = document.querySelector('.form-grid');
+            const requirementsGrid = document.querySelector('.requirements-grid');
+            
+            if (window.innerWidth <= 768) {
+                if (formGrid) formGrid.style.gridTemplateColumns = '1fr';
+                if (requirementsGrid) requirementsGrid.style.gridTemplateColumns = '1fr';
+            } else {
+                if (formGrid) formGrid.style.gridTemplateColumns = '1fr 1fr';
+                if (requirementsGrid) requirementsGrid.style.gridTemplateColumns = '1fr 1fr';
+            }
+        });
+
+        // Initial responsive check
+        window.dispatchEvent(new Event('resize'));
+    </script>
+</body>
+</html>

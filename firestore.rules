@@ -1,0 +1,226 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions for validation
+    function isValidEmail(email) {
+      return email is string && email.matches('.*@.*\\..*');
+    }
+    
+    function isValidPhone(phone) {
+      return phone is string && phone.size() >= 10 && phone.size() <= 20;
+    }
+    
+    function hasRequiredFields(requiredFields) {
+      return request.resource.data.keys().hasAll(requiredFields);
+    }
+    
+    function isValidTimestamp() {
+      return request.resource.data.submittedAt == request.time;
+    }
+    
+    function isCreateOnly() {
+      return resource == null && request.resource != null;
+    }
+    
+    function isValidSubmissionStatus() {
+      return request.resource.data.status in ['pending', 'submitted'];
+    }
+    
+    // Rate limiting helper (basic check - consider implementing server-side rate limiting)
+    function isNotSpam() {
+      return request.resource.data.submittedAt == request.time;
+    }
+
+    // Driver Applications Collection
+    match /driver-applications/{documentId} {
+      allow create: if isCreateOnly() &&
+                      hasRequiredFields(['submittedAt', 'status']) &&
+                      isValidSubmissionStatus() &&
+                      isValidTimestamp() &&
+                      isNotSpam() &&
+                      // Validate required driver fields
+                      request.resource.data.keys().hasAny(['name', 'email', 'phone']) &&
+                      (request.resource.data.email == null || isValidEmail(request.resource.data.email)) &&
+                      (request.resource.data.phone == null || isValidPhone(request.resource.data.phone)) &&
+                      // Validate data types and sizes
+                      request.resource.data.name is string &&
+                      request.resource.data.name.size() <= 100 &&
+                      request.resource.data.name.size() >= 2 &&
+                      // Prevent XSS and injection
+                      !request.resource.data.name.matches('.*[<>\"\'&].*') &&
+                      // Limit document size (approximate)
+                      request.resource.data.size() < 50000;
+      
+      allow read: if false; // No read access for security
+      allow update: if false; // No updates from client side
+      allow delete: if false; // No deletions from client side
+    }
+
+    // Restaurant Applications Collection
+    match /restaurant-applications/{documentId} {
+      allow create: if isCreateOnly() &&
+                      hasRequiredFields(['submittedAt', 'status']) &&
+                      isValidSubmissionStatus() &&
+                      isValidTimestamp() &&
+                      isNotSpam() &&
+                      // Validate required restaurant fields
+                      request.resource.data.keys().hasAny(['restaurantName', 'email', 'phone']) &&
+                      (request.resource.data.email == null || isValidEmail(request.resource.data.email)) &&
+                      (request.resource.data.phone == null || isValidPhone(request.resource.data.phone)) &&
+                      // Validate data types and sizes
+                      request.resource.data.restaurantName is string &&
+                      request.resource.data.restaurantName.size() <= 100 &&
+                      request.resource.data.restaurantName.size() >= 2 &&
+                      // Prevent XSS and injection
+                      !request.resource.data.restaurantName.matches('.*[<>\"\'&].*') &&
+                      // Limit document size
+                      request.resource.data.size() < 50000;
+      
+      allow read: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // Contact Submissions Collection
+    match /contact-submissions/{documentId} {
+      allow create: if isCreateOnly() &&
+                      hasRequiredFields(['submittedAt', 'status']) &&
+                      isValidSubmissionStatus() &&
+                      isValidTimestamp() &&
+                      isNotSpam() &&
+                      // Validate required contact fields
+                      request.resource.data.keys().hasAny(['name', 'email', 'message']) &&
+                      (request.resource.data.email == null || isValidEmail(request.resource.data.email)) &&
+                      // Validate data types and sizes
+                      request.resource.data.name is string &&
+                      request.resource.data.name.size() <= 100 &&
+                      request.resource.data.name.size() >= 2 &&
+                      request.resource.data.message is string &&
+                      request.resource.data.message.size() <= 5000 &&
+                      request.resource.data.message.size() >= 10 &&
+                      // Prevent XSS and injection
+                      !request.resource.data.name.matches('.*[<>\"\'&].*') &&
+                      !request.resource.data.message.matches('.*<script.*') &&
+                      // Limit document size
+                      request.resource.data.size() < 25000;
+      
+      allow read: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // Advertising Inquiries Collection
+    match /advertising-inquiries/{documentId} {
+      allow create: if isCreateOnly() &&
+                      hasRequiredFields(['submittedAt', 'status']) &&
+                      isValidSubmissionStatus() &&
+                      isValidTimestamp() &&
+                      isNotSpam() &&
+                      // Validate required advertising fields
+                      request.resource.data.keys().hasAny(['companyName', 'email', 'budget']) &&
+                      (request.resource.data.email == null || isValidEmail(request.resource.data.email)) &&
+                      // Validate data types and sizes
+                      request.resource.data.companyName is string &&
+                      request.resource.data.companyName.size() <= 100 &&
+                      request.resource.data.companyName.size() >= 2 &&
+                      // Validate budget is from allowed list
+                      (request.resource.data.budget == null || 
+                       request.resource.data.budget in [
+                         '1000-5000', '5000-10000', '10000-25000', 
+                         '25000-50000', '50000+'
+                       ]) &&
+                      // Prevent XSS and injection
+                      !request.resource.data.companyName.matches('.*[<>\"\'&].*') &&
+                      // Limit document size
+                      request.resource.data.size() < 50000;
+      
+      allow read: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // Partner Applications Collection
+    match /partner-applications/{documentId} {
+      allow create: if isCreateOnly() &&
+                      hasRequiredFields(['submittedAt', 'status']) &&
+                      isValidSubmissionStatus() &&
+                      isValidTimestamp() &&
+                      isNotSpam() &&
+                      // Validate required partner fields
+                      request.resource.data.keys().hasAny(['companyName', 'email', 'partnershipType']) &&
+                      (request.resource.data.email == null || isValidEmail(request.resource.data.email)) &&
+                      // Validate data types and sizes
+                      request.resource.data.companyName is string &&
+                      request.resource.data.companyName.size() <= 100 &&
+                      request.resource.data.companyName.size() >= 2 &&
+                      // Prevent XSS and injection
+                      !request.resource.data.companyName.matches('.*[<>\"\'&].*') &&
+                      // Limit document size
+                      request.resource.data.size() < 50000;
+      
+      allow read: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // Test submissions (for development and testing)
+    match /test-submissions/{documentId} {
+      allow create: if isCreateOnly() &&
+                      hasRequiredFields(['submittedAt']) &&
+                      isValidTimestamp() &&
+                      // Only allow test submissions with specific marker
+                      request.resource.data.isTestSubmission == true &&
+                      // Limit document size
+                      request.resource.data.size() < 25000;
+      
+      allow read: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // Connection tests (for Firebase connectivity testing)
+    match /connection-tests/{documentId} {
+      allow create: if isCreateOnly() &&
+                      hasRequiredFields(['timestamp']) &&
+                      request.resource.data.test == 'connection' &&
+                      // Limit document size
+                      request.resource.data.size() < 10000;
+      
+      allow read: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // Admin analytics collection (read-only from client)
+    match /analytics/{documentId} {
+      allow read: if false;
+      allow write: if false; // Admin only via server
+    }
+
+    // Deny all other collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+
+// Storage rules for file uploads (if needed in future)
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Application documents (driver licenses, restaurant permits, etc.)
+    match /applications/{userId}/{document} {
+      allow read: if false; // Admin only
+      allow write: if request.auth != null &&
+                     resource == null && // Create only
+                     request.resource.size < 10 * 1024 * 1024 && // 10MB limit
+                     request.resource.contentType.matches('image/.*|application/pdf');
+    }
+    
+    // Deny all other storage access
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Test - Soma Ko</title>
+    <script type="module" src="firebase-config.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-form {
+            margin: 20px 0;
+        }
+        .form-group {
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #2563eb;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px 10px 0;
+        }
+        button:hover {
+            background-color: #1d4ed8;
+        }
+        button:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+        }
+        .status {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .success {
+            background-color: #d1fae5;
+            color: #065f46;
+            border: 1px solid #10b981;
+        }
+        .error {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #ef4444;
+        }
+        .info {
+            background-color: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #3b82f6;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🔥 Firebase Integration Test</h1>
+        <p>This page is for testing Firebase connectivity and data submission.</p>
+        
+        <div id="firebase-status" class="status info">
+            📡 Checking Firebase connection...
+        </div>
+
+        <form class="test-form" id="test-form" onsubmit="submitTestData(event)">
+            <h3>Test Form Submission</h3>
+            
+            <div class="form-group">
+                <label for="test-name">Name:</label>
+                <input type="text" id="test-name" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="test-email">Email:</label>
+                <input type="email" id="test-email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="test-type">Test Type:</label>
+                <select id="test-type" name="testType" required>
+                    <option value="">Select test type</option>
+                    <option value="driver-test">Driver Application Test</option>
+                    <option value="restaurant-test">Restaurant Registration Test</option>
+                    <option value="contact-test">Contact Form Test</option>
+                    <option value="advertising-test">Advertising Inquiry Test</option>
+                    <option value="partner-test">Partner Application Test</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="test-message">Message:</label>
+                <textarea id="test-message" name="message" rows="4" placeholder="Enter test message..."></textarea>
+            </div>
+            
+            <button type="submit" id="submit-btn">
+                🚀 Submit Test Data
+            </button>
+        </form>
+
+        <div class="test-actions">
+            <h3>Quick Tests</h3>
+            <button onclick="testFirebaseConnection()">🔗 Test Connection</button>
+            <button onclick="testDriverSubmission()">👨‍💼 Test Driver Form</button>
+            <button onclick="testRestaurantSubmission()">🍕 Test Restaurant Form</button>
+            <button onclick="testContactSubmission()">📞 Test Contact Form</button>
+            <button onclick="testAdvertisingSubmission()">📺 Test Advertising Form</button>
+        </div>
+
+        <div id="test-results" style="margin-top: 20px;">
+            <h3>Test Results</h3>
+            <div id="results-content">No tests run yet.</div>
+        </div>
+    </div>
+
+    <script>
+        let testCounter = 0;
+
+        // Check Firebase connection on page load
+        window.addEventListener('load', async () => {
+            setTimeout(async () => {
+                try {
+                    if (window.firebaseDB) {
+                        updateStatus('✅ Firebase connected successfully!', 'success');
+                    } else {
+                        updateStatus('❌ Firebase not initialized. Check console for errors.', 'error');
+                    }
+                } catch (error) {
+                    updateStatus('❌ Firebase connection failed: ' + error.message, 'error');
+                }
+            }, 1000);
+        });
+
+        function updateStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('firebase-status');
+            statusDiv.textContent = message;
+            statusDiv.className = `status ${type}`;
+        }
+
+        function addResult(message, type = 'info') {
+            const resultsContent = document.getElementById('results-content');
+            const timestamp = new Date().toLocaleTimeString();
+            const resultDiv = document.createElement('div');
+            resultDiv.className = `status ${type}`;
+            resultDiv.innerHTML = `<strong>[${timestamp}]</strong> ${message}`;
+            
+            if (resultsContent.textContent === 'No tests run yet.') {
+                resultsContent.innerHTML = '';
+            }
+            
+            resultsContent.appendChild(resultDiv);
+        }
+
+        async function submitTestData(event) {
+            event.preventDefault();
+            
+            const submitBtn = document.getElementById('submit-btn');
+            const form = document.getElementById('test-form');
+            
+            try {
+                window.showLoadingState(submitBtn);
+                
+                // Convert form data to object
+                const formData = new FormData(form);
+                const testData = window.formDataToObject(formData);
+                
+                // Add test metadata
+                testData.isTestSubmission = true;
+                testData.testId = ++testCounter;
+                testData.timestamp = new Date().toISOString();
+                
+                // Submit based on test type
+                let result;
+                switch (testData.testType) {
+                    case 'driver-test':
+                        result = await window.submitDriverApplication(testData);
+                        break;
+                    case 'restaurant-test':
+                        result = await window.submitRestaurantApplication(testData);
+                        break;
+                    case 'contact-test':
+                        result = await window.submitContactForm(testData);
+                        break;
+                    case 'advertising-test':
+                        result = await window.submitAdvertisingInquiry(testData);
+                        break;
+                    case 'partner-test':
+                        result = await window.submitPartnerApplication(testData);
+                        break;
+                    default:
+                        result = await window.submitToFirebase('test-submissions', testData);
+                }
+                
+                if (result.success) {
+                    addResult(`✅ Test submission successful! ID: ${result.id}`, 'success');
+                    form.reset();
+                } else {
+                    addResult(`❌ Test submission failed: ${result.message}`, 'error');
+                }
+            } catch (error) {
+                addResult(`❌ Test error: ${error.message}`, 'error');
+                console.error('Test submission error:', error);
+            } finally {
+                window.resetLoadingState(submitBtn);
+            }
+        }
+
+        async function testFirebaseConnection() {
+            try {
+                addResult('🔗 Testing Firebase connection...', 'info');
+                
+                if (!window.firebaseDB) {
+                    throw new Error('Firebase not initialized');
+                }
+                
+                // Test basic connectivity
+                const testData = {
+                    test: 'connection',
+                    timestamp: new Date().toISOString(),
+                    userAgent: navigator.userAgent
+                };
+                
+                const result = await window.submitToFirebase('connection-tests', testData);
+                
+                if (result.success) {
+                    addResult(`✅ Connection test passed! Document ID: ${result.id}`, 'success');
+                } else {
+                    addResult(`❌ Connection test failed: ${result.message}`, 'error');
+                }
+            } catch (error) {
+                addResult(`❌ Connection test error: ${error.message}`, 'error');
+            }
+        }
+
+        async function testDriverSubmission() {
+            const sampleData = {
+                name: 'Test Driver',
+                email: 'test.driver@example.com',
+                phone: '+1234567890',
+                vehicleType: 'car',
+                isTestSubmission: true
+            };
+            
+            try {
+                addResult('👨‍💼 Testing driver application submission...', 'info');
+                const result = await window.submitDriverApplication(sampleData);
+                
+                if (result.success) {
+                    addResult(`✅ Driver test passed! ID: ${result.id}`, 'success');
+                } else {
+                    addResult(`❌ Driver test failed: ${result.message}`, 'error');
+                }
+            } catch (error) {
+                addResult(`❌ Driver test error: ${error.message}`, 'error');
+            }
+        }
+
+        async function testRestaurantSubmission() {
+            const sampleData = {
+                restaurantName: 'Test Restaurant',
+                email: 'test.restaurant@example.com',
+                phone: '+1234567890',
+                cuisineType: 'italian',
+                isTestSubmission: true
+            };
+            
+            try {
+                addResult('🍕 Testing restaurant registration...', 'info');
+                const result = await window.submitRestaurantApplication(sampleData);
+                
+                if (result.success) {
+                    addResult(`✅ Restaurant test passed! ID: ${result.id}`, 'success');
+                } else {
+                    addResult(`❌ Restaurant test failed: ${result.message}`, 'error');
+                }
+            } catch (error) {
+                addResult(`❌ Restaurant test error: ${error.message}`, 'error');
+            }
+        }
+
+        async function testContactSubmission() {
+            const sampleData = {
+                name: 'Test Contact',
+                email: 'test.contact@example.com',
+                subject: 'Test Message',
+                message: 'This is a test contact form submission',
+                isTestSubmission: true
+            };
+            
+            try {
+                addResult('📞 Testing contact form submission...', 'info');
+                const result = await window.submitContactForm(sampleData);
+                
+                if (result.success) {
+                    addResult(`✅ Contact test passed! ID: ${result.id}`, 'success');
+                } else {
+                    addResult(`❌ Contact test failed: ${result.message}`, 'error');
+                }
+            } catch (error) {
+                addResult(`❌ Contact test error: ${error.message}`, 'error');
+            }
+        }
+
+        async function testAdvertisingSubmission() {
+            const sampleData = {
+                companyName: 'Test Company',
+                email: 'test.advertising@example.com',
+                budget: '5000-10000',
+                platforms: ['food-connect', 'ride'],
+                isTestSubmission: true
+            };
+            
+            try {
+                addResult('📺 Testing advertising inquiry...', 'info');
+                const result = await window.submitAdvertisingInquiry(sampleData);
+                
+                if (result.success) {
+                    addResult(`✅ Advertising test passed! ID: ${result.id}`, 'success');
+                } else {
+                    addResult(`❌ Advertising test failed: ${result.message}`, 'error');
+                }
+            } catch (error) {
+                addResult(`❌ Advertising test error: ${error.message}`, 'error');
+            }
+        }
+    </script>
+</body>
+</html>
